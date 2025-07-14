@@ -7881,7 +7881,7 @@
 				)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "10k"
 			(at 296.545 134.62 0)
 			(effects
 				(font
@@ -7907,7 +7907,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "0402WGF1000TCE"
+		(property "Description" "0402WGF1002TCE"
 			(at 299.72 133.35 0)
 			(effects
 				(font
@@ -7925,7 +7925,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25076"
+		(property "LCSC" "C25744"
 			(at 299.72 133.35 90)
 			(effects
 				(font
@@ -9205,7 +9205,7 @@
 				)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "12k"
 			(at 71.755 149.86 0)
 			(effects
 				(font
@@ -9231,7 +9231,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "0402WGF1000TCE"
+		(property "Description" "0402WGF1202TCE"
 			(at 74.93 148.59 0)
 			(effects
 				(font
@@ -9249,7 +9249,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25076"
+		(property "LCSC" "C25752"
 			(at 74.93 148.59 90)
 			(effects
 				(font
@@ -11601,6 +11601,91 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R_Small")
+		(at 299.72 97.79 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "81ccff67-79fb-49a5-a31d-273cef359542")
+		(property "Reference" "R9"
+			(at 297.18 97.155 0)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 296.545 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 299.72 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 299.72 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "0402WGF1002TCE"
+			(at 299.72 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "JLC" "0402"
+			(at 299.72 97.79 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25744"
+			(at 299.72 97.79 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1f37040e-93e9-4946-9436-b43db9a97f6d")
+		)
+		(pin "2"
+			(uuid "739d834e-9560-4249-bf9f-3bdabdfd3ade")
+		)
+		(instances
+			(project "FlexiSwitch-USB"
+				(path "/4ada8c33-f7b7-4ece-83e3-5de4601a45a8"
+					(reference "R9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 165.1 186.69 0)
 		(unit 1)
@@ -11811,91 +11896,6 @@
 			(project "FlexiSwitch-USB"
 				(path "/4ada8c33-f7b7-4ece-83e3-5de4601a45a8"
 					(reference "R7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R_Small")
-		(at 299.72 97.79 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "87538475-acb6-47c7-9f65-9b33855a381b")
-		(property "Reference" "R9"
-			(at 297.18 97.155 0)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Value" "270"
-			(at 296.545 99.06 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 299.72 97.79 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 299.72 97.79 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "0603WAF2700T5E"
-			(at 299.72 97.79 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "JLC" "0603"
-			(at 299.72 97.79 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C22966"
-			(at 299.72 97.79 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "87c89cdb-8578-4380-b8c2-a5b88133525b")
-		)
-		(pin "2"
-			(uuid "00fc6916-0ae4-4c04-9bf4-5e7bedaa2061")
-		)
-		(instances
-			(project "FlexiSwitch-USB"
-				(path "/4ada8c33-f7b7-4ece-83e3-5de4601a45a8"
-					(reference "R9")
 					(unit 1)
 				)
 			)
