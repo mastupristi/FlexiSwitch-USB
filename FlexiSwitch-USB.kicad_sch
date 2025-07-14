@@ -11080,7 +11080,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "STM32F042F4Px"
+		(property "Value" "STM32F042F6Px"
 			(at 224.3933 196.85 0)
 			(effects
 				(font
@@ -11099,7 +11099,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stm32f042f4.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stm32f042f6.pdf"
 			(at 222.25 173.99 0)
 			(effects
 				(font
@@ -11108,7 +11108,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "STMicroelectronics Arm Cortex-M0 MCU, 16KB flash, 6KB RAM, 48 MHz, 2.0-3.6V, 16 GPIO, TSSOP20"
+		(property "Description" "STMicroelectronics Arm Cortex-M0 MCU, 32KB flash, 6KB RAM, 48 MHz, 2.0-3.6V, 16 GPIO, TSSOP20"
 			(at 222.25 173.99 0)
 			(effects
 				(font
@@ -11126,7 +11126,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C81002"
+		(property "LCSC" "C2969989"
 			(at 222.25 173.99 0)
 			(effects
 				(font
