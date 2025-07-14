@@ -11070,7 +11070,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "71fb2e38-8c15-4a7a-937d-2bda2e15ea0f")
 		(property "Reference" "U1"
 			(at 224.3933 194.31 0)
