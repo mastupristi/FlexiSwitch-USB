@@ -6830,7 +6830,7 @@
 				)
 			)
 		)
-		(property "Value" "ACS725xLCTR-5AB"
+		(property "Value" "ACS725xLCTR-05AB"
 			(at 0 3.4 90)
 			(layer "F.Fab")
 			(uuid "45904432-7fba-4ef3-96e5-48356a75f8c2")
@@ -6853,7 +6853,7 @@
 				)
 			)
 		)
-		(property "Description" "10A Unidirectional Hall-Effect Current Sensor, +3.3V supply, 264mV/A, SOIC-8"
+		(property "Description" "±5A Bidirectional Hall-Effect Current Sensor, +3.3V supply, 264mV/A, SOIC-8"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)

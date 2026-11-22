@@ -2838,7 +2838,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "FlexiSwitch-USB:TPS2069EDBV"
+		(symbol "FlexiSwitch-USB:TPS2001EDBV"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2850,7 +2850,7 @@
 					)
 				)
 			)
-			(property "Value" "TPS2069EDBV"
+			(property "Value" "TPS2001EDBV"
 				(at 0 8.89 0)
 				(effects
 					(font
@@ -2867,7 +2867,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps2069e.pdf"
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps2001e.pdf"
 				(at 1.27 -25.4 0)
 				(effects
 					(font
@@ -2885,7 +2885,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "OWER-DISTRIBUTION SWITCHES"
+			(property "ki_keywords" "POWER-DISTRIBUTION SWITCHES"
 				(at 0 0 0)
 				(effects
 					(font
@@ -2894,7 +2894,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "TPS2069EDBV_0_1"
+			(symbol "TPS2001EDBV_0_1"
 				(rectangle
 					(start -7.62 6.35)
 					(end 7.62 -6.35)
@@ -2907,7 +2907,7 @@
 					)
 				)
 			)
-			(symbol "TPS2069EDBV_1_1"
+			(symbol "TPS2001EDBV_1_1"
 				(pin power_in line
 					(at -10.16 3.81 0)
 					(length 2.54)
@@ -3486,7 +3486,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "MCU_ST_STM32F0:STM32F042F4Px"
+		(symbol "MCU_ST_STM32F0:STM32F042F6Px"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -3499,7 +3499,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "STM32F042F4Px"
+			(property "Value" "STM32F042F6Px"
 				(at 5.08 21.59 0)
 				(effects
 					(font
@@ -3518,7 +3518,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://www.st.com/resource/en/datasheet/stm32f042f4.pdf"
+			(property "Datasheet" "https://www.st.com/resource/en/datasheet/stm32f042f6.pdf"
 				(at 0 0 0)
 				(effects
 					(font
@@ -3527,7 +3527,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "STMicroelectronics Arm Cortex-M0 MCU, 16KB flash, 6KB RAM, 48 MHz, 2.0-3.6V, 16 GPIO, TSSOP20"
+			(property "Description" "STMicroelectronics Arm Cortex-M0 MCU, 32KB flash, 6KB RAM, 48 MHz, 2.0-3.6V, 16 GPIO, TSSOP20"
 				(at 0 0 0)
 				(effects
 					(font
@@ -3554,7 +3554,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "STM32F042F4Px_0_1"
+			(symbol "STM32F042F6Px_0_1"
 				(rectangle
 					(start -15.24 -17.78)
 					(end 15.24 20.32)
@@ -3567,7 +3567,7 @@
 					)
 				)
 			)
-			(symbol "STM32F042F4Px_1_1"
+			(symbol "STM32F042F6Px_1_1"
 				(pin input line
 					(at -17.78 15.24 0)
 					(length 2.54)
@@ -4693,7 +4693,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Sensor_Current:ACS725xLCTR-10AU"
+		(symbol "FlexiSwitch-USB:ACS725xLCTR-05AB"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -4706,7 +4706,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "ACS725xLCTR-10AU"
+			(property "Value" "ACS725xLCTR-05AB"
 				(at 2.54 8.89 0)
 				(effects
 					(font
@@ -4735,7 +4735,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "10A Unidirectional Hall-Effect Current Sensor, +3.3V supply, 264mV/A, SOIC-8"
+			(property "Description" "±5A Bidirectional Hall-Effect Current Sensor, +3.3V supply, 264mV/A, SOIC-8"
 				(at 0 0 0)
 				(effects
 					(font
@@ -4762,7 +4762,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "ACS725xLCTR-10AU_0_1"
+			(symbol "ACS725xLCTR-05AB_0_1"
 				(rectangle
 					(start -7.62 7.62)
 					(end 7.62 -7.62)
@@ -4775,7 +4775,7 @@
 					)
 				)
 			)
-			(symbol "ACS725xLCTR-10AU_1_1"
+			(symbol "ACS725xLCTR-05AB_1_1"
 				(pin passive line
 					(at -10.16 5.08 0)
 					(length 2.54)
@@ -13773,7 +13773,7 @@
 		)
 	)
 	(symbol
-		(lib_id "MCU_ST_STM32F0:STM32F042F4Px")
+		(lib_id "MCU_ST_STM32F0:STM32F042F6Px")
 		(at 222.25 173.99 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -15745,7 +15745,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Sensor_Current:ACS725xLCTR-10AU")
+		(lib_id "FlexiSwitch-USB:ACS725xLCTR-05AB")
 		(at 311.15 92.71 270)
 		(unit 1)
 		(exclude_from_sim no)
@@ -15761,7 +15761,7 @@
 				)
 			)
 		)
-		(property "Value" "ACS725xLCTR-5AB"
+		(property "Value" "ACS725xLCTR-05AB"
 			(at 330.2 88.8298 90)
 			(effects
 				(font
@@ -15789,7 +15789,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10A Unidirectional Hall-Effect Current Sensor, +3.3V supply, 264mV/A, SOIC-8"
+		(property "Description" "±5A Bidirectional Hall-Effect Current Sensor, +3.3V supply, 264mV/A, SOIC-8"
 			(at 311.15 92.71 0)
 			(effects
 				(font
@@ -19279,7 +19279,7 @@
 		)
 	)
 	(symbol
-		(lib_id "FlexiSwitch-USB:TPS2069EDBV")
+		(lib_id "FlexiSwitch-USB:TPS2001EDBV")
 		(at 203.2 33.02 0)
 		(unit 1)
 		(exclude_from_sim no)
