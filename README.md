@@ -8,7 +8,7 @@ A remote-controlled switch for the power line of a USB port: a computer can turn
 
 ## Status
 
-- The first version, without isolation, was manufactured and assembled (July 2025).
+- The first version, without isolation, was manufactured and assembled (July 2025): tag `v0.9`.
 - Revision 1.0 adds the isolation of the control side, the current sensor and the OVERRIDE switch. The schematic, the layout and the production files are in this repository.
 
 The firmware is not in this repository. It is written with Arduino for the STM32 microcontroller.

@@ -8,7 +8,7 @@ Un interruttore comandato a distanza sulla linea di alimentazione di una porta U
 
 ## Stato
 
-- La prima versione, senza isolamento, è stata prodotta e montata (luglio 2025).
+- La prima versione, senza isolamento, è stata prodotta e montata (luglio 2025): tag `v0.9`.
 - La revisione 1.0 aggiunge l'isolamento del lato di controllo, il sensore di corrente e il commutatore OVERRIDE. Schema, layout e file di produzione sono in questo repository.
 
 Il firmware non è in questo repository. È scritto con Arduino per il microcontrollore STM32.
