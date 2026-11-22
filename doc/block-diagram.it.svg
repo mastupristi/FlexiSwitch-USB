@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 490" width="900" height="490" font-family="DejaVu Sans, Arial, sans-serif">
+<title>Schema a blocchi di FlexiSwitch-USB</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<style>
+.b{fill:#eef4fb;stroke:#2b5d8a;stroke-width:1.5} .p{fill:#fdf1e3;stroke:#a5621b;stroke-width:1.5} .o{fill:#eaf6ea;stroke:#2f7d32;stroke-width:1.5}
+.t{font-size:14px;font-weight:bold;text-anchor:middle;fill:#1b1b1b} .s{font-size:12px;text-anchor:middle;fill:#333}
+.l{font-size:12px;fill:#333} .d{font-size:13px;font-style:italic;fill:#666}
+.w{stroke:#333;stroke-width:1.6;fill:none} .v{stroke:#c0392b;stroke-width:2.4;fill:none} .x{stroke:#555;stroke-width:1.6;fill:none;stroke-dasharray:5 3}
+</style>
+<rect x="0" y="0" width="900" height="490" fill="#ffffff"/>
+<path class="x" d="M95,70 V40 H810 V70"/>
+<text class="l" x="452" y="34" text-anchor="middle">D+ / D− (diretti, non commutati)</text>
+<rect class="p" x="20" y="70" width="150" height="70" rx="6"/><text class="t" x="95.0" y="101.0">J3 USB-C</text><text class="s" x="95.0" y="119.0">VERSO HOST</text>
+<rect class="p" x="240" y="70" width="200" height="70" rx="6"/><text class="t" x="340.0" y="101.0">U2 interruttore</text><text class="s" x="340.0" y="119.0">limite di corrente, guasto</text>
+<rect class="p" x="500" y="70" width="170" height="70" rx="6"/><text class="t" x="585.0" y="101.0">U7 ACS725</text><text class="s" x="585.0" y="119.0">sensore di corrente Hall</text>
+<rect class="p" x="740" y="70" width="140" height="70" rx="6"/><text class="t" x="810.0" y="101.0">J1 USB-A</text><text class="s" x="810.0" y="119.0">VERSO DISPOSITIVO</text>
+<path class="v" d="M170,105 H238" marker-end="url(#a)"/>
+<text class="l" x="205.0" y="98" text-anchor="middle" font-size="11">VBUS_IN</text>
+<path class="v" d="M440,105 H498" marker-end="url(#a)"/>
+<path class="v" d="M670,105 H738" marker-end="url(#a)"/>
+<text class="l" x="705.0" y="98" text-anchor="middle" font-size="11">VBUS_OUT</text>
+<text class="d" x="20" y="178">Lato passthrough · GND_PASSTHROUGH</text>
+<path d="M10,230 H890" stroke="#2a9d8f" stroke-width="2" stroke-dasharray="12 6"/>
+<text class="d" x="885" y="222" text-anchor="end" fill="#2a9d8f">barriera di isolamento</text>
+<rect class="o" x="240" y="205" width="110" height="50" rx="6"/><text class="t" x="295.0" y="235.0">U4 PC817</text>
+<rect class="o" x="370" y="205" width="110" height="50" rx="6"/><text class="t" x="425.0" y="235.0">U6 PC817</text>
+<path class="w" d="M295,205 V142" marker-end="url(#a)"/><text class="l" x="301" y="180">EN</text>
+<path class="w" d="M425,142 V203" marker-end="url(#a)"/><text class="l" x="431" y="180">FLT</text>
+<path class="w" d="M585,142 V298" marker-end="url(#a)"/><text class="l" x="591" y="275">corrente</text>
+<text class="d" x="20" y="276">Lato controllo · GND_CTRL</text>
+<path class="w" d="M400,298 V280 H295 V257" marker-end="url(#a)"/>
+<path class="w" d="M425,257 V280 H470 V298" marker-end="url(#a)"/>
+<rect class="b" x="380" y="300" width="300" height="170" rx="6"/>
+<text class="s" x="400" y="318">PA1</text>
+<text class="s" x="470" y="318">PA0</text>
+<text class="s" x="585" y="318">PA7</text>
+<text class="t" x="530" y="372">U1 STM32F042F6</text>
+<text class="s" x="530" y="392">Cortex-M0, USB FS</text><text class="s" x="530" y="410">firmware Arduino</text>
+<rect class="b" x="20" y="390" width="150" height="70" rx="6"/><text class="t" x="95.0" y="421.0">J2 USB-C</text><text class="s" x="95.0" y="439.0">CONTROLLO (al PC)</text>
+<rect class="b" x="200" y="320" width="130" height="40" rx="6"/><text class="t" x="265.0" y="345.0">U3 LDO 3.3 V</text>
+<rect class="b" x="200" y="405" width="130" height="40" rx="6"/><text class="t" x="265.0" y="430.0">U5 ESD</text>
+<path class="v" d="M95,390 V340 H198" marker-end="url(#a)"/><text class="l" x="105" y="333" font-size="11">VBUS</text>
+<path class="w" d="M330,340 H378" marker-end="url(#a)"/><text class="l" x="340" y="333" font-size="11">3V3</text>
+<path class="w" d="M170,425 H198" marker-end="url(#a)"/>
+<path class="w" d="M330,425 H378" marker-end="url(#a)"/><text class="l" x="336" y="418" font-size="11">USB</text>
+<rect class="b" x="705" y="300" width="180" height="34" rx="6"/><text class="s" x="795" y="322">SW3 OVERRIDE → PB1</text>
+<path class="w" d="M680,317 H705"/>
+<rect class="b" x="705" y="344" width="180" height="34" rx="6"/><text class="s" x="795" y="366">LED D1/D2 della porta</text>
+<path class="w" d="M680,361 H705"/>
+<rect class="b" x="705" y="388" width="180" height="34" rx="6"/><text class="s" x="795" y="410">SW1 RESET, SW2 DFU</text>
+<path class="w" d="M680,405 H705"/>
+<rect class="b" x="705" y="432" width="180" height="34" rx="6"/><text class="s" x="795" y="454">SWD J4/J6, UART J5</text>
+<path class="w" d="M680,449 H705"/>
+</svg>
