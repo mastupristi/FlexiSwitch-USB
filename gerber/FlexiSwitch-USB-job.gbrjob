@@ -3,15 +3,15 @@
     "GenerationSoftware": {
       "Vendor": "KiCad",
       "Application": "Pcbnew",
-      "Version": "9.0.1-9.0.1-0~ubuntu24.10.1"
+      "Version": "9.0.3-9.0.3-0~ubuntu24.10.1"
     },
-    "CreationDate": "2025-06-13T17:33:09+02:00"
+    "CreationDate": "2025-08-18T16:25:29+02:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "FlexiSwitch-USB",
       "GUID": "466c6578-6953-4776-9974-63682d555342",
-      "Revision": "0.9"
+      "Revision": "1.0"
     },
     "Size": {
       "X": 49.072,

@@ -5773,12 +5773,6 @@
 		(uuid "411adc63-6e6e-47dd-9593-43e453e9640f")
 	)
 	(junction
-		(at 312.42 80.01)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "4b773076-7055-4ef2-b3aa-49f7caebf7f8")
-	)
-	(junction
 		(at 67.31 238.76)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5899,6 +5893,12 @@
 		(uuid "a58d71d4-c4fe-4944-868a-eef2ed58506d")
 	)
 	(junction
+		(at 316.23 80.01)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a76a3818-61b2-41b6-936e-3e08c816cdab")
+	)
+	(junction
 		(at 193.04 168.91)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5923,7 +5923,7 @@
 		(uuid "baa584cd-fa33-4bce-a6aa-ccd77cf7ac02")
 	)
 	(junction
-		(at 298.45 113.03)
+		(at 320.04 113.03)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "bb385b3b-ee64-4a33-af30-e2c681f685ed")
@@ -6148,7 +6148,7 @@
 	)
 	(wire
 		(pts
-			(xy 298.45 120.65) (xy 298.45 123.19)
+			(xy 320.04 120.65) (xy 320.04 123.19)
 		)
 		(stroke
 			(width 0)
@@ -6368,7 +6368,7 @@
 	)
 	(wire
 		(pts
-			(xy 309.88 109.22) (xy 316.23 109.22)
+			(xy 308.61 109.22) (xy 302.26 109.22)
 		)
 		(stroke
 			(width 0)
@@ -6388,7 +6388,7 @@
 	)
 	(wire
 		(pts
-			(xy 317.5 92.71) (xy 326.39 92.71)
+			(xy 300.99 92.71) (xy 292.1 92.71)
 		)
 		(stroke
 			(width 0)
@@ -6598,16 +6598,6 @@
 	)
 	(wire
 		(pts
-			(xy 312.42 80.01) (xy 312.42 82.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2c289ce8-2d22-44fc-86ff-bef98e72ea76")
-	)
-	(wire
-		(pts
 			(xy 116.84 232.41) (xy 125.73 232.41)
 		)
 		(stroke
@@ -6748,7 +6738,7 @@
 	)
 	(wire
 		(pts
-			(xy 298.45 113.03) (xy 298.45 115.57)
+			(xy 320.04 113.03) (xy 320.04 115.57)
 		)
 		(stroke
 			(width 0)
@@ -7488,6 +7478,16 @@
 	)
 	(wire
 		(pts
+			(xy 316.23 78.74) (xy 316.23 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "900a19d6-3a68-40ab-a889-ed5c9fe415c0")
+	)
+	(wire
+		(pts
 			(xy 186.69 179.07) (xy 186.69 180.34)
 		)
 		(stroke
@@ -7528,7 +7528,7 @@
 	)
 	(wire
 		(pts
-			(xy 290.83 92.71) (xy 297.18 92.71)
+			(xy 327.66 92.71) (xy 321.31 92.71)
 		)
 		(stroke
 			(width 0)
@@ -7625,6 +7625,16 @@
 			(type default)
 		)
 		(uuid "9937bada-adea-498c-b8fb-885a35b713f7")
+	)
+	(wire
+		(pts
+			(xy 306.07 78.74) (xy 306.07 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9a8c4e4b-0417-427d-a8ba-e0bb7b6c9228")
 	)
 	(wire
 		(pts
@@ -7838,7 +7848,7 @@
 	)
 	(wire
 		(pts
-			(xy 307.34 102.87) (xy 307.34 113.03)
+			(xy 311.15 102.87) (xy 311.15 113.03)
 		)
 		(stroke
 			(width 0)
@@ -7908,7 +7918,7 @@
 	)
 	(wire
 		(pts
-			(xy 290.83 113.03) (xy 298.45 113.03)
+			(xy 327.66 113.03) (xy 320.04 113.03)
 		)
 		(stroke
 			(width 0)
@@ -7938,7 +7948,7 @@
 	)
 	(wire
 		(pts
-			(xy 298.45 113.03) (xy 307.34 113.03)
+			(xy 320.04 113.03) (xy 311.15 113.03)
 		)
 		(stroke
 			(width 0)
@@ -8018,6 +8028,16 @@
 	)
 	(wire
 		(pts
+			(xy 316.23 80.01) (xy 316.23 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c59d1dbc-2f41-4ab1-9f1e-37059af10236")
+	)
+	(wire
+		(pts
 			(xy 104.14 52.07) (xy 106.68 52.07)
 		)
 		(stroke
@@ -8028,7 +8048,7 @@
 	)
 	(wire
 		(pts
-			(xy 309.88 102.87) (xy 309.88 109.22)
+			(xy 308.61 102.87) (xy 308.61 109.22)
 		)
 		(stroke
 			(width 0)
@@ -8439,7 +8459,7 @@
 	)
 	(wire
 		(pts
-			(xy 321.31 109.22) (xy 326.39 109.22)
+			(xy 297.18 109.22) (xy 292.1 109.22)
 		)
 		(stroke
 			(width 0)
@@ -8539,16 +8559,6 @@
 	)
 	(wire
 		(pts
-			(xy 312.42 78.74) (xy 312.42 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fc0b2dc2-6778-46e5-ab56-c9657bdaeb90")
-	)
-	(wire
-		(pts
 			(xy 142.24 148.59) (xy 129.54 148.59)
 		)
 		(stroke
@@ -8596,16 +8606,6 @@
 			(type default)
 		)
 		(uuid "fdcd9a4a-a4ce-4aae-9fe3-4669b7cbbd4c")
-	)
-	(wire
-		(pts
-			(xy 302.26 78.74) (xy 302.26 82.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fe04c772-a82d-4c90-82b7-01fd055c8fea")
 	)
 	(wire
 		(pts
@@ -9110,7 +9110,7 @@
 		(uuid "9ad34ba1-0d7e-4f4d-b5da-458eb8d59713")
 	)
 	(label "CURRENT_SNS"
-		(at 290.83 113.03 180)
+		(at 327.66 113.03 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12085,7 +12085,8 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 318.77 109.22 90)
+		(at 299.72 109.22 270)
+		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -12093,7 +12094,7 @@
 		(dnp no)
 		(uuid "38856604-2091-4170-8dc2-3f2f5e255f0a")
 		(property "Reference" "C13"
-			(at 321.945 104.7688 90)
+			(at 296.545 104.7688 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12102,7 +12103,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 321.945 102.2288 90)
+			(at 296.545 102.2288 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12111,7 +12112,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
-			(at 318.77 109.22 0)
+			(at 299.72 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12120,7 +12121,7 @@
 			)
 		)
 		(property "Datasheet" "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8579707269996871680"
-			(at 318.77 109.22 0)
+			(at 299.72 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12129,7 +12130,7 @@
 			)
 		)
 		(property "Description" "16V 100nF X7R ±10% 0402 Multilayer Ceramic Capacitors"
-			(at 318.77 109.22 0)
+			(at 299.72 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12138,7 +12139,7 @@
 			)
 		)
 		(property "LCSC" "C1525"
-			(at 318.77 109.22 0)
+			(at 299.72 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12147,7 +12148,7 @@
 			)
 		)
 		(property "JLC" "0402"
-			(at 318.77 109.22 0)
+			(at 299.72 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12156,7 +12157,7 @@
 			)
 		)
 		(property "MFR.Part #" "CL05B104KO5NNNC"
-			(at 318.77 114.935 90)
+			(at 299.72 114.935 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12623,74 +12624,9 @@
 		)
 	)
 	(symbol
-		(lib_id "power:VBUS")
-		(at 302.26 78.74 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "4c44a363-3c44-4170-bcab-eb4c26e5ef5a")
-		(property "Reference" "#PWR048"
-			(at 302.26 82.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "VBUS_OUT_Measure"
-			(at 283.845 74.295 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 302.26 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 302.26 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VBUS\""
-			(at 302.26 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "063ca52b-156f-4358-a459-1e094c707d32")
-		)
-		(instances
-			(project "FlexiSwitch-USB"
-				(path "/4ada8c33-f7b7-4ece-83e3-5de4601a45a8"
-					(reference "#PWR048")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
-		(at 326.39 109.22 90)
+		(at 292.1 109.22 270)
+		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -12699,7 +12635,7 @@
 		(fields_autoplaced yes)
 		(uuid "4f235300-80af-474b-9c60-ae1cff4507ae")
 		(property "Reference" "#PWR051"
-			(at 332.74 109.22 0)
+			(at 285.75 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12708,7 +12644,7 @@
 			)
 		)
 		(property "Value" "GND_CTRL"
-			(at 330.2 109.2199 90)
+			(at 288.29 109.2199 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12717,7 +12653,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 326.39 109.22 0)
+			(at 292.1 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12726,7 +12662,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 326.39 109.22 0)
+			(at 292.1 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12735,7 +12671,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 326.39 109.22 0)
+			(at 292.1 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12883,6 +12819,73 @@
 			(project "FlexiSwitch-USB"
 				(path "/4ada8c33-f7b7-4ece-83e3-5de4601a45a8"
 					(reference "#PWR03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VBUS")
+		(at 306.07 78.74 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5309b0a9-ee28-44ea-bcd3-fbe165ec0fdc")
+		(property "Reference" "#PWR060"
+			(at 306.07 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VBUS_OUT_Measure"
+			(at 305.435 74.295 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 306.07 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 306.07 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VBUS\""
+			(at 306.07 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8a61b04a-ab01-4275-9293-81bcd37f8796")
+		)
+		(instances
+			(project "FlexiSwitch-USB"
+				(path "/4ada8c33-f7b7-4ece-83e3-5de4601a45a8"
+					(reference "#PWR060")
 					(unit 1)
 				)
 			)
@@ -13472,7 +13475,8 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 298.45 118.11 0)
+		(at 320.04 118.11 0)
+		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13480,7 +13484,7 @@
 		(dnp no)
 		(uuid "6c96c8b9-a818-4d50-b6a1-243cecb00a20")
 		(property "Reference" "C14"
-			(at 300.99 116.8462 0)
+			(at 317.5 116.8462 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13489,7 +13493,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 300.99 119.3862 0)
+			(at 317.5 119.3862 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13498,7 +13502,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
-			(at 298.45 118.11 0)
+			(at 320.04 118.11 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13507,7 +13511,7 @@
 			)
 		)
 		(property "Datasheet" "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8579707269996871680"
-			(at 298.45 118.11 0)
+			(at 320.04 118.11 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13516,7 +13520,7 @@
 			)
 		)
 		(property "Description" "16V 100nF X7R ±10% 0402 Multilayer Ceramic Capacitors"
-			(at 298.45 118.11 0)
+			(at 320.04 118.11 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13525,7 +13529,7 @@
 			)
 		)
 		(property "LCSC" "C1525"
-			(at 298.45 118.11 0)
+			(at 320.04 118.11 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13534,7 +13538,7 @@
 			)
 		)
 		(property "JLC" "0402"
-			(at 298.45 118.11 0)
+			(at 320.04 118.11 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13543,7 +13547,7 @@
 			)
 		)
 		(property "MFR.Part #" "CL05B104KO5NNNC"
-			(at 292.735 123.19 90)
+			(at 325.755 123.19 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13630,6 +13634,73 @@
 			(project ""
 				(path "/4ada8c33-f7b7-4ece-83e3-5de4601a45a8"
 					(reference "Y1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 316.23 80.01 270)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7146f5e7-b668-49d8-95ff-bc194478b7c2")
+		(property "Reference" "#FLG06"
+			(at 318.135 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 320.04 80.0101 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 316.23 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 316.23 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 316.23 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "efced21f-0599-4ad5-a4df-49fba3574229")
+		)
+		(instances
+			(project "FlexiSwitch-USB"
+				(path "/4ada8c33-f7b7-4ece-83e3-5de4601a45a8"
+					(reference "#FLG06")
 					(unit 1)
 				)
 			)
@@ -14381,7 +14452,7 @@
 				)
 			)
 		)
-		(property "Value" "GZ2012D601TF"
+		(property "Value" "BLM18PG121SN1D"
 			(at 100.965 48.26 90)
 			(effects
 				(font
@@ -14389,7 +14460,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 100.33 53.848 90)
 			(effects
 				(font
@@ -14398,7 +14469,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8579709135115370496"
+		(property "Datasheet" "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588900229559300096"
 			(at 100.33 52.07 0)
 			(effects
 				(font
@@ -14407,7 +14478,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "300mΩ ±25% 600Ω@100MHz 0805 Ferrite Beads"
+		(property "Description" "120Ω@100MHz 2A 50mΩ ±25% 0603 Ferrite Beads"
 			(at 100.33 52.07 0)
 			(effects
 				(font
@@ -14416,7 +14487,7 @@
 				(hide yes)
 			)
 		)
-		(property "JLCPCB Part#" "C1017"
+		(property "JLCPCB Part#" "C14709"
 			(at 100.33 52.07 90)
 			(effects
 				(font
@@ -14425,7 +14496,7 @@
 				(hide yes)
 			)
 		)
-		(property "JLC" "0805"
+		(property "JLC" "0603"
 			(at 100.33 52.07 0)
 			(effects
 				(font
@@ -14434,7 +14505,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C1017"
+		(property "LCSC" "C14709"
 			(at 100.33 52.07 0)
 			(effects
 				(font
@@ -15675,16 +15746,15 @@
 	)
 	(symbol
 		(lib_id "Sensor_Current:ACS725xLCTR-10AU")
-		(at 307.34 92.71 90)
-		(mirror x)
+		(at 311.15 92.71 270)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "939bcb23-c094-4d75-a284-e1d97274641e")
 		(property "Reference" "U7"
-			(at 288.29 86.2898 90)
+			(at 330.2 86.2898 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15692,7 +15762,7 @@
 			)
 		)
 		(property "Value" "ACS725xLCTR-5AB"
-			(at 288.29 88.8298 90)
+			(at 330.2 88.8298 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15700,7 +15770,7 @@
 			)
 		)
 		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
-			(at 316.23 95.25 0)
+			(at 302.26 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15711,7 +15781,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.allegromicro.com/~/media/Files/Datasheets/ACS725-Datasheet.ashx?la=en"
-			(at 307.34 92.71 0)
+			(at 311.15 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15720,7 +15790,7 @@
 			)
 		)
 		(property "Description" "10A Unidirectional Hall-Effect Current Sensor, +3.3V supply, 264mV/A, SOIC-8"
-			(at 307.34 92.71 0)
+			(at 311.15 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15729,7 +15799,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 307.34 92.71 90)
+			(at 311.15 92.71 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15738,7 +15808,7 @@
 			)
 		)
 		(property "JLC" ""
-			(at 307.34 92.71 90)
+			(at 311.15 92.71 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16991,15 +17061,16 @@
 	)
 	(symbol
 		(lib_id "power:VBUS")
-		(at 312.42 78.74 0)
+		(at 316.23 78.74 0)
+		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ac97f982-4c66-4485-9f75-08f7976871be")
-		(property "Reference" "#PWR045"
-			(at 312.42 82.55 0)
+		(uuid "b1802edf-d13f-4e7c-b91e-ebac79fee326")
+		(property "Reference" "#PWR059"
+			(at 316.23 82.55 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17008,7 +17079,7 @@
 			)
 		)
 		(property "Value" "VBUS_OUT"
-			(at 318.135 74.93 0)
+			(at 320.675 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17016,7 +17087,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 312.42 78.74 0)
+			(at 316.23 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17025,7 +17096,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 312.42 78.74 0)
+			(at 316.23 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17034,7 +17105,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VBUS\""
-			(at 312.42 78.74 0)
+			(at 316.23 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17043,79 +17114,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "3d5c4ce9-9116-4506-8d61-9b6e8e172c81")
+			(uuid "6ff3fade-c005-43f0-8b1b-8d92835e5e64")
 		)
 		(instances
 			(project "FlexiSwitch-USB"
 				(path "/4ada8c33-f7b7-4ece-83e3-5de4601a45a8"
-					(reference "#PWR045")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 312.42 80.01 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "af2317eb-1e81-4666-8764-2c757805f2a1")
-		(property "Reference" "#FLG05"
-			(at 314.325 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 316.23 80.0099 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 312.42 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 312.42 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 312.42 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "ccb1084d-8b4b-4671-a0c6-b88722b3b54a")
-		)
-		(instances
-			(project "FlexiSwitch-USB"
-				(path "/4ada8c33-f7b7-4ece-83e3-5de4601a45a8"
-					(reference "#FLG05")
+					(reference "#PWR059")
 					(unit 1)
 				)
 			)
@@ -17274,7 +17278,8 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 298.45 123.19 0)
+		(at 320.04 123.19 0)
+		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -17283,7 +17288,7 @@
 		(fields_autoplaced yes)
 		(uuid "b5ddd50e-ca6d-43ea-afa3-f4cf058d2b58")
 		(property "Reference" "#PWR052"
-			(at 298.45 129.54 0)
+			(at 320.04 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17292,7 +17297,7 @@
 			)
 		)
 		(property "Value" "GND_CTRL"
-			(at 298.45 128.27 0)
+			(at 320.04 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17300,7 +17305,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 298.45 123.19 0)
+			(at 320.04 123.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17309,7 +17314,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 298.45 123.19 0)
+			(at 320.04 123.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17318,7 +17323,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 298.45 123.19 0)
+			(at 320.04 123.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17612,7 +17617,7 @@
 		(at 267.97 33.02 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "bab8f151-ea80-446a-ae72-39207977fb91")
@@ -17634,7 +17639,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D_HandSolder"
+		(property "Footprint" "Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B_HandSolder"
 			(at 267.97 33.02 0)
 			(effects
 				(font
@@ -17661,7 +17666,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C8025"
+		(property "LCSC" ""
 			(at 267.97 33.02 0)
 			(effects
 				(font
@@ -17670,7 +17675,7 @@
 				(hide yes)
 			)
 		)
-		(property "JLC" "CASE-D-7343"
+		(property "JLC" ""
 			(at 267.97 33.02 0)
 			(effects
 				(font
@@ -17679,7 +17684,7 @@
 				(hide yes)
 			)
 		)
-		(property "MFR.Part #" "TAJD157K016RNJ"
+		(property "MFR.Part #" "T490A157M004ATE800"
 			(at 277.495 36.195 0)
 			(effects
 				(font
@@ -18016,7 +18021,8 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 326.39 92.71 90)
+		(at 292.1 92.71 270)
+		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -18025,7 +18031,7 @@
 		(fields_autoplaced yes)
 		(uuid "c53afd95-c238-44a5-93bd-71eaad51717b")
 		(property "Reference" "#PWR047"
-			(at 332.74 92.71 0)
+			(at 285.75 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18034,7 +18040,7 @@
 			)
 		)
 		(property "Value" "GND_CTRL"
-			(at 330.2 92.7099 90)
+			(at 288.29 92.7099 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18043,7 +18049,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 326.39 92.71 0)
+			(at 292.1 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18052,7 +18058,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 326.39 92.71 0)
+			(at 292.1 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18061,7 +18067,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 326.39 92.71 0)
+			(at 292.1 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18613,7 +18619,8 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 290.83 92.71 90)
+		(at 327.66 92.71 270)
+		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -18622,7 +18629,7 @@
 		(fields_autoplaced yes)
 		(uuid "de53717c-af8a-46ae-843f-60740762db5a")
 		(property "Reference" "#PWR046"
-			(at 294.64 92.71 0)
+			(at 323.85 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18631,7 +18638,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 287.02 92.7099 90)
+			(at 331.47 92.7099 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18640,7 +18647,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 290.83 92.71 0)
+			(at 327.66 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18649,7 +18656,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 290.83 92.71 0)
+			(at 327.66 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18658,7 +18665,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 290.83 92.71 0)
+			(at 327.66 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18844,7 +18851,7 @@
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
