@@ -7,7 +7,7 @@
 	(title_block
 		(title "FlexiSwitch-USB")
 		(date "2025-08-03")
-		(rev "0.9")
+		(rev "1.0")
 		(company "Mastupristi Circuitry")
 	)
 	(lib_symbols
