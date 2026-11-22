@@ -66,11 +66,13 @@ Positions of SW3 (table in the schematic):
 
 ## Production
 
-The board is made for JLCPCB with SMT assembly. The files are in `FlexiSwitch-USB/`:
+The board is made for JLCPCB with SMT assembly. The files are in `FlexiSwitch-USB/production/`. They are generated with the KiCad plugin [Fabrication Toolkit](https://github.com/bennymeg/JLC-Plugin-for-KiCad), with the options in `FlexiSwitch-USB/fabrication-toolkit-options.json`:
 
-- `gerber/FlexiSwitch-USB_gerber.zip`: Gerber and drill files;
-- `FlexiSwitch-USB_bom_top.csv`: BOM with the LCSC codes;
-- `FlexiSwitch-USB_cpl_top.csv`: component positions.
+- `FlexiSwitch-USB_1.0.zip`: Gerber and drill files;
+- `bom.csv`: BOM with the LCSC codes;
+- `positions.csv`: component positions;
+- `designators.csv`: list of the designators;
+- `netlist.ipc`: IPC-D-356 netlist for the electrical test.
 
 Components that are not in the JLCPCB BOM and are soldered by hand: SW1, SW2, SW3 (through-hole), U7 (ACS725), C3 (150 µF tantalum, KEMET T490A157M004ATE800).
 
@@ -84,10 +86,10 @@ Not fitted: Y1, C10, C11 (8 MHz crystal and its capacitors: USB works without a 
 | `FlexiSwitch-USB/FlexiSwitch-USB.pdf` | Schematic in PDF |
 | `FlexiSwitch-USB/FlexiSwitch-USB.pretty/` | Project footprints |
 | `FlexiSwitch-USB/3d_models/` | Third-party 3D models, with their source and license |
-| `FlexiSwitch-USB/gerber/`, `*_bom_top.csv`, `*_cpl_top.csv` | Production files |
+| `FlexiSwitch-USB/production/` | Production files |
 | `doc/` | Block diagram |
 
-The project was made with KiCad 9 and also opens with KiCad 10. The KiCad standard 3D models are referenced with `${KICAD9_3DMODEL_DIR}`: with KiCad 10, define this path in *Preferences → Configure Paths* to see them in the 3D viewer.
+The project needs KiCad 10: the PCB is saved in the KiCad 10 format. The schematic was made with KiCad 9. The KiCad standard 3D models are referenced with `${KICAD9_3DMODEL_DIR}`: with KiCad 10, define this path in *Preferences → Configure Paths* to see them in the 3D viewer.
 
 ## License
 

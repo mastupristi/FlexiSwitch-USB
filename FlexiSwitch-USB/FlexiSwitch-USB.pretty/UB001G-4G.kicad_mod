@@ -51,6 +51,7 @@
 			)
 		)
 	)
+	(attr smd)
 	(fp_line
 		(start -6.55 -5)
 		(end -4.45 -5)

@@ -66,11 +66,13 @@ Posizioni di SW3 (tabella nello schema):
 
 ## Produzione
 
-La scheda è pensata per JLCPCB con montaggio SMT. I file sono in `FlexiSwitch-USB/`:
+La scheda è pensata per JLCPCB con montaggio SMT. I file sono in `FlexiSwitch-USB/production/`. Sono generati con il plugin di KiCad [Fabrication Toolkit](https://github.com/bennymeg/JLC-Plugin-for-KiCad), con le opzioni in `FlexiSwitch-USB/fabrication-toolkit-options.json`:
 
-- `gerber/FlexiSwitch-USB_gerber.zip`: Gerber e file di foratura;
-- `FlexiSwitch-USB_bom_top.csv`: BOM con i codici LCSC;
-- `FlexiSwitch-USB_cpl_top.csv`: posizioni dei componenti.
+- `FlexiSwitch-USB_1.0.zip`: Gerber e file di foratura;
+- `bom.csv`: BOM con i codici LCSC;
+- `positions.csv`: posizioni dei componenti;
+- `designators.csv`: elenco dei riferimenti;
+- `netlist.ipc`: netlist IPC-D-356 per il collaudo elettrico.
 
 Componenti fuori dalla BOM JLCPCB, da saldare a mano: SW1, SW2, SW3 (a foro passante), U7 (ACS725), C3 (150 µF al tantalio, KEMET T490A157M004ATE800).
 
@@ -84,10 +86,10 @@ Non montati: Y1, C10, C11 (quarzo da 8 MHz e i suoi condensatori: l'USB funziona
 | `FlexiSwitch-USB/FlexiSwitch-USB.pdf` | Schema in PDF |
 | `FlexiSwitch-USB/FlexiSwitch-USB.pretty/` | Footprint del progetto |
 | `FlexiSwitch-USB/3d_models/` | Modelli 3D di terzi, con fonte e licenza |
-| `FlexiSwitch-USB/gerber/`, `*_bom_top.csv`, `*_cpl_top.csv` | File di produzione |
+| `FlexiSwitch-USB/production/` | File di produzione |
 | `doc/` | Schema a blocchi |
 
-Il progetto è stato fatto con KiCad 9 e si apre anche con KiCad 10. I modelli 3D standard di KiCad sono indicati con `${KICAD9_3DMODEL_DIR}`: con KiCad 10, definire questo percorso in *Preferenze → Configura percorsi* per vederli nel visualizzatore 3D.
+Il progetto richiede KiCad 10: il PCB è salvato nel formato di KiCad 10. Lo schema è stato fatto con KiCad 9. I modelli 3D standard di KiCad sono indicati con `${KICAD9_3DMODEL_DIR}`: con KiCad 10, definire questo percorso in *Preferenze → Configura percorsi* per vederli nel visualizzatore 3D.
 
 ## Licenza
 
