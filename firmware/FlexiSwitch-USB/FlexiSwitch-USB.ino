@@ -53,21 +53,26 @@ static override_t overridestate()
 
 static signed long getCurrent()
 {
+  /* filter state in hundredths of mA: in mA the integer division of the
+     filter would leave an error of up to 24 mA */
   static signed long filterState = LONG_MIN;
 
   signed long raw = (signed long)analogRead(CURRENT_SNS) - zero_value;
 
-  signed long current = -(3300 * raw * 1000)/(ADC_FULL_SCALE *264);
+  /* mA = raw * 3300 mV / ADC_FULL_SCALE / 0.264 mV/mA. In 64 bits:
+     3300 * 1000 * raw overflows 32 bits above about 650 counts (2 A) */
+  signed long current = (signed long)(-(3300LL * 1000 * raw) / (ADC_FULL_SCALE * 264L));
 
   if(LONG_MIN == filterState)
   {
-    filterState = current;
+    filterState = current * 100;
   }
   else
   {
-    filterState = (current * 4 + filterState + 96) /100;
+    /* exponential average: 4 % of the new sample, 96 % of the old value */
+    filterState = (current * 100 * 4 + filterState * 96) / 100;
   }
-  return filterState;
+  return filterState / 100;
 }
 
 void setup() {
