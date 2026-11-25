@@ -1,0 +1,197 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2025 Mastupristi Circuitry
+// FlexiSwitch-USB firmware: see firmware/LICENSE.
+
+#include <Arduino.h>
+#include <limits.h>
+
+#define LED_PIN PA1
+
+#define CURRENT_SNS PA7
+#define OVERRIDE PB1
+
+
+#define ADC_BIT     12
+#define ADC_FULL_SCALE    ((1<<ADC_BIT)-1)
+#define OVRD_MARGIN_PERCENT 20
+
+#define OVRD_LOW_THR  (0 + (ADC_FULL_SCALE*OVRD_MARGIN_PERCENT)/100)
+#define OVRD_HI_THR   (ADC_FULL_SCALE - (ADC_FULL_SCALE*OVRD_MARGIN_PERCENT)/100)
+
+#define PRINT_PERIOD_ms 500
+
+static signed long zero_value;
+
+typedef enum states
+{
+  turned_off,
+  turned_on,
+}states_t;
+
+static states_t st;
+
+typedef enum override
+{
+  ovrd_no_ovrd,
+  ovrd_on,
+  ovrd_off,
+}override_t;
+
+static bool snsPrintEnabled;
+
+static override_t overridestate()
+{
+  int raw = analogRead(OVERRIDE);
+  if(raw > OVRD_HI_THR){
+    return ovrd_off;
+  }
+  else if(raw < OVRD_LOW_THR){
+    return ovrd_on;
+  }
+  return ovrd_no_ovrd;
+}
+
+static signed long getCurrent()
+{
+  static signed long filterState = LONG_MIN;
+
+  signed long raw = (signed long)analogRead(CURRENT_SNS) - zero_value;
+
+  signed long current = -(3300 * raw * 1000)/(ADC_FULL_SCALE *264);
+
+  if(LONG_MIN == filterState)
+  {
+    filterState = current;
+  }
+  else
+  {
+    filterState = (current * 4 + filterState + 96) /100;
+  }
+  return filterState;
+}
+
+void setup() {
+  pinMode(LED_PIN, OUTPUT);
+  Serial.begin(115200);
+  analogReadResolution(12);
+  zero_value = analogRead(CURRENT_SNS);
+  zero_value += analogRead(CURRENT_SNS);
+  zero_value += analogRead(CURRENT_SNS);
+  zero_value += analogRead(CURRENT_SNS);
+  zero_value /= 4;
+  st = turned_off;
+  digitalWrite(LED_PIN, LOW);
+  snsPrintEnabled = false;
+}
+
+static void printWelcomeMessage()
+{
+  Serial.println(F("FlexiSwitch."));
+  Serial.println(F("Press:"));
+  Serial.println(F("- '1' to enable the usb switch"));
+  Serial.println(F("- 'q' to disable the usb switch"));
+  Serial.println(F("- 'e' to enable usb current logging (in mA)"));
+  Serial.println(F("- 'd' to disable usb current logging"));
+}
+
+static void printState(states_t st, override_t ovrd)
+{
+  Serial.print(F("Turned "));
+  Serial.print(turned_off == st ? F("off"): F("on"));
+  Serial.println(ovrd_no_ovrd == ovrd ? F("") : F(" due to override"));
+}
+
+void loop()
+{
+  static bool lastSerialState = false;
+  bool serialState = Serial.dtr();
+  override_t ovrd;
+  states_t nextState = st;
+  int c = -1;
+  ovrd = overridestate();
+
+  if (serialState != lastSerialState) {
+    if (serialState) {
+      while (Serial.availableForWrite() < 32);
+      delay(50);
+      printWelcomeMessage();
+      printState(st, ovrd);
+      snsPrintEnabled = false;
+    }
+    lastSerialState = serialState;
+  }
+
+  if(serialState)
+  {
+    if (Serial.available()) {
+      c = Serial.read();
+    }
+  }
+
+  switch(ovrd)
+  {
+    case ovrd_on:
+      nextState = turned_on;
+      break;
+    case ovrd_off:
+      nextState = turned_off;
+      break;
+    case ovrd_no_ovrd:
+      switch(c)
+      {
+        case '1':
+          nextState = turned_on;
+          break;
+        case 'q':
+          nextState = turned_off;
+          break;
+        default:
+          break;
+      }
+      break;
+  }
+
+  /* change state state */
+  if(st != nextState)
+  {
+    switch (nextState) {
+    case turned_off:
+      digitalWrite(LED_PIN, LOW);
+      break;
+    case turned_on:
+      digitalWrite(LED_PIN, HIGH);
+      break;
+    }
+    st = nextState;
+    if(serialState)
+    {
+      printState(st, ovrd);
+    }
+  }
+
+  signed long current = getCurrent();
+
+  if(serialState)
+  {
+    /* current sense prints */
+    if('e' == c)
+    {
+      snsPrintEnabled = true;
+    }
+    else if('d' == c)
+    {
+      snsPrintEnabled = false;
+    }
+
+    if(true == snsPrintEnabled)
+    {
+      static unsigned long lastPrint = 0;
+      unsigned long now = millis();
+      if((now - lastPrint) >= PRINT_PERIOD_ms)
+      {
+        lastPrint = now;
+        Serial.println(current); // 3 cifre decimali
+      }
+    }
+  }
+}

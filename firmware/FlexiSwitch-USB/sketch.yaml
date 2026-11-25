@@ -1,0 +1,4 @@
+# Board for arduino-cli (arduino-cli compile firmware/FlexiSwitch-USB) and Arduino IDE 2:
+# STM32duino core, generic STM32F042F6Px, Serial on USB CDC, no U(S)ART Serial
+# (needed to fit the 6 KB RAM with the stock core), -Os with LTO, upload with USB DFU.
+default_fqbn: STMicroelectronics:stm32:GenF0:pnum=GENERIC_F042F6PX,xserial=none,usb=CDCgen,opt=oslto,dbg=none,rtlib=nano,upload_method=dfuMethod
