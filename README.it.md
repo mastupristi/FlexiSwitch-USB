@@ -88,7 +88,7 @@ Il firmware è lo sketch Arduino [`firmware/FlexiSwitch-USB/FlexiSwitch-USB.ino`
 - Quando si apre la porta seriale, la scheda scrive l'elenco dei comandi e lo stato della porta.
 - All'avvio il firmware spegne la porta e misura lo zero del sensore di corrente.
 - Quando SW3 è in posizione `ON` o `OFF`, ha la precedenza sui comandi.
-- Il firmware non legge l'uscita di guasto di U2 (`FAULT`, PA0).
+- Quando U2 segnala un guasto (sovracorrente o sovratemperatura, `FAULT` su PA0 attraverso U6), la scheda scrive `Fault: overcurrent or overtemperature on the port`, e `Fault cleared` quando finisce. Un guasto già presente quando si apre la porta seriale viene scritto dopo lo stato della porta. Il firmware non spegne la porta: U2 limita la corrente da solo.
 
 Impostazioni nell'IDE Arduino (anche in [`sketch.yaml`](firmware/FlexiSwitch-USB/sketch.yaml) per `arduino-cli`): scheda "Generic STM32F0 series", Board part number "Generic F042F6Px", U(S)ART support "Enabled (no generic 'Serial')", USB support "CDC (generic 'Serial' supersede U(S)ART)", Optimize "Smallest (-Os) with LTO", Upload method "STM32CubeProgrammer (DFU)". Con la 'Serial' generica sulla U(S)ART lo sketch non sta nei 6 KB di RAM.
 

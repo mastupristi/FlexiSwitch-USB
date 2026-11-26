@@ -9,6 +9,10 @@
 
 #define CURRENT_SNS PA7
 #define OVERRIDE PB1
+/* ~FLT of U2 (overcurrent or overtemperature) through the optocoupler U6,
+   pull-up R17: low = fault */
+#define FAULT_PIN PA0
+#define FAULT_DEBOUNCE_ms 20
 
 
 #define ADC_BIT     12
@@ -38,6 +42,36 @@ typedef enum override
 }override_t;
 
 static bool snsPrintEnabled;
+static bool faultActive;
+
+/* Reads ~FAULT. A new level counts after FAULT_DEBOUNCE_ms without
+   changes. Returns true when faultActive changes. */
+static bool updateFault()
+{
+  static bool lastRaw = false;
+  static unsigned long since = 0;
+  bool raw = (LOW == digitalRead(FAULT_PIN));
+  unsigned long now = millis();
+
+  if(raw != lastRaw)
+  {
+    lastRaw = raw;
+    since = now;
+    return false;
+  }
+  if((raw != faultActive) && ((now - since) >= FAULT_DEBOUNCE_ms))
+  {
+    faultActive = raw;
+    return true;
+  }
+  return false;
+}
+
+static void printFault(bool active)
+{
+  Serial.println(active ? F("Fault: overcurrent or overtemperature on the port")
+                        : F("Fault cleared"));
+}
 
 static override_t overridestate()
 {
@@ -77,6 +111,8 @@ static signed long getCurrent()
 
 void setup() {
   pinMode(LED_PIN, OUTPUT);
+  pinMode(FAULT_PIN, INPUT);
+  faultActive = false;
   Serial.begin(115200);
   analogReadResolution(12);
   zero_value = analogRead(CURRENT_SNS);
@@ -97,6 +133,7 @@ static void printWelcomeMessage()
   Serial.println(F("- 'q' to disable the usb switch"));
   Serial.println(F("- 'e' to enable usb current logging (in mA)"));
   Serial.println(F("- 'd' to disable usb current logging"));
+  Serial.println(F("A fault of the port is printed when it starts and when it ends."));
 }
 
 static void printState(states_t st, override_t ovrd)
@@ -114,6 +151,7 @@ void loop()
   states_t nextState = st;
   int c = -1;
   ovrd = overridestate();
+  bool faultChanged = updateFault();
 
   if (serialState != lastSerialState) {
     if (serialState) {
@@ -121,6 +159,11 @@ void loop()
       delay(50);
       printWelcomeMessage();
       printState(st, ovrd);
+      if(faultActive)
+      {
+        printFault(true);
+      }
+      faultChanged = false;   /* already printed */
       snsPrintEnabled = false;
     }
     lastSerialState = serialState;
@@ -172,6 +215,11 @@ void loop()
     {
       printState(st, ovrd);
     }
+  }
+
+  if(faultChanged && serialState)
+  {
+    printFault(faultActive);
   }
 
   signed long current = getCurrent();

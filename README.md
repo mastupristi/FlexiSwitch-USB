@@ -88,7 +88,7 @@ The firmware is the Arduino sketch [`firmware/FlexiSwitch-USB/FlexiSwitch-USB.in
 - When the serial port is opened, the board prints the list of commands and the state of the port.
 - At start-up the firmware turns the port off and measures the zero of the current sensor.
 - When SW3 is in the `ON` or `OFF` position, it has priority over the commands.
-- The firmware does not read the fault output of U2 (`FAULT`, PA0).
+- When U2 signals a fault (overcurrent or overtemperature, `FAULT` on PA0 through U6), the board prints `Fault: overcurrent or overtemperature on the port`, and `Fault cleared` when it ends. A fault that is active when the serial port is opened is printed after the state of the port. The firmware does not turn the port off: U2 limits the current by itself.
 
 Settings in the Arduino IDE (also in [`sketch.yaml`](firmware/FlexiSwitch-USB/sketch.yaml) for `arduino-cli`): board "Generic STM32F0 series", Board part number "Generic F042F6Px", U(S)ART support "Enabled (no generic 'Serial')", USB support "CDC (generic 'Serial' supersede U(S)ART)", Optimize "Smallest (-Os) with LTO", Upload method "STM32CubeProgrammer (DFU)". With the generic U(S)ART 'Serial', the sketch does not fit in the 6 KB of RAM.
 
