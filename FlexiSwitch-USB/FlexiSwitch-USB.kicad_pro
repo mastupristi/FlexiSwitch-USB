@@ -78,135 +78,43 @@
       ],
       "drc_exclusions": [
         [
-          "courtyards_overlap|178529300|111641000|f964ee57-e4bc-460a-99e8-de34fecfa349|fb83bf6b-d9c7-41c9-902d-73c38fd6bdea",
+          "diff_pair_gap_out_of_range|138430000|69705000|4003d838-15ad-4ca9-b757-d29d083fd37a|8de62dde-bd05-4979-af02-f0b98a7086db",
           ""
         ],
         [
-          "hole_clearance|139399000|66800000|36326b7a-1813-4291-b790-53015f644a9c|0e9b9293-bbc8-4d5d-a206-20878e35f0be",
+          "diff_pair_gap_out_of_range|138430000|69705000|8577fa6c-360a-4159-b025-a6cf155ede3c|8de62dde-bd05-4979-af02-f0b98a7086db",
           ""
         ],
         [
-          "hole_clearance|139399000|66800000|36326b7a-1813-4291-b790-53015f644a9c|577adee8-55f2-479c-a0b1-52cf5a449182",
+          "diff_pair_gap_out_of_range|138600000|69270000|29a5ec45-6a74-4b05-837a-d96d47e1788e|28b947b5-8b54-4257-8a86-f535172181ed",
           ""
         ],
         [
-          "hole_clearance|139399000|72900000|10499baa-5515-41df-acb4-a28c1b3d770b|0902e09f-22d6-440a-ba5e-f884e6e56abc",
+          "diff_pair_gap_out_of_range|139297000|69100000|d5dce0be-59f0-41f7-96c9-6674decd4d17|bf6f7b2f-aed2-4f5f-b4d2-acb71a199f8f",
           ""
         ],
         [
-          "hole_clearance|139399000|72900000|10499baa-5515-41df-acb4-a28c1b3d770b|b661689d-84df-4d93-ba86-3796f4fab3b3",
+          "diff_pair_gap_out_of_range|140255251|70100000|d14369ca-7900-44b2-a3d5-e3695081e393|76b511c1-f49a-4e2b-b0e3-f506966c9967",
           ""
         ],
         [
-          "hole_clearance|157478000|127809000|34e8a83c-abdc-41f1-906e-b5bc4cdd37e9|3a8ba21f-ae7e-4a4d-bcde-431bd90d0ac1",
+          "diff_pair_gap_out_of_range|157042471|110622710|c6ceb124-dc97-42e2-949f-ecb21ed80a7e|bd073ea9-6f68-4328-b92d-268072289aa6",
           ""
         ],
         [
-          "hole_clearance|157478000|127809000|34e8a83c-abdc-41f1-906e-b5bc4cdd37e9|6b1e39ee-3fca-4806-9d5a-afd85b928368",
+          "diff_pair_gap_out_of_range|157058000|110029126|5462a450-f15e-44cd-8862-dfab926ab7fc|b594d4c8-931c-4624-89a2-03f1474a1dce",
           ""
         ],
         [
-          "hole_clearance|163578000|127809000|d81cfa48-2504-4cea-8b06-5da1fc264551|34ce423b-b8cd-42fb-9108-697731d54b43",
+          "diff_pair_gap_out_of_range|160288873|121185747|8cf2792a-589f-46de-a3ce-856796ce999d|f770cdb0-a3e8-43f3-a7ca-ceb382394a62",
           ""
         ],
         [
-          "hole_clearance|163578000|127809000|d81cfa48-2504-4cea-8b06-5da1fc264551|89a3eb0f-2cad-4090-a262-709747b53a94",
+          "diff_pair_gap_out_of_range|160778000|127079751|235aedb4-3ef5-4b1d-b2f0-88bb1ed79f1a|fa078a3c-79d6-4405-8a6c-8894faa1509d",
           ""
         ],
         [
-          "hole_clearance|174099300|113146000|7eb0f01c-d4e7-4d17-96dc-0175682e9122|a20acd35-9930-462e-9237-acc6833c1c16",
-          ""
-        ],
-        [
-          "hole_clearance|174099300|113146000|7eb0f01c-d4e7-4d17-96dc-0175682e9122|e6a9b800-873c-49ba-9d67-6d655ff3218b",
-          ""
-        ],
-        [
-          "hole_clearance|174099300|113676000|7eb0f01c-d4e7-4d17-96dc-0175682e9122|2770a1e0-30fd-4783-a8d9-e5367bfb6aa1",
-          ""
-        ],
-        [
-          "hole_clearance|174099300|113676000|7eb0f01c-d4e7-4d17-96dc-0175682e9122|51b645da-7d94-4368-8fe9-6946ef2b8f6f",
-          ""
-        ],
-        [
-          "hole_clearance|174099300|116956000|2992fdd3-23ac-4d69-86cd-11988440a757|4a9fecf9-7efe-4bd8-99b2-3114d52b0305",
-          ""
-        ],
-        [
-          "hole_clearance|174099300|116956000|2992fdd3-23ac-4d69-86cd-11988440a757|e0a8791c-9d6a-404f-b82b-9d80fad82541",
-          ""
-        ],
-        [
-          "hole_clearance|174099300|117486000|2992fdd3-23ac-4d69-86cd-11988440a757|8092f151-30f7-4692-96e8-174f9f01020f",
-          ""
-        ],
-        [
-          "hole_clearance|174099300|117486000|2992fdd3-23ac-4d69-86cd-11988440a757|99f3fe8c-7f06-4500-a965-abfbba50971a",
-          ""
-        ],
-        [
-          "hole_clearance|175369300|113146000|7eb0f01c-d4e7-4d17-96dc-0175682e9122|4656d1f1-f02c-4009-926b-de9a54fab2b6",
-          ""
-        ],
-        [
-          "hole_clearance|175369300|113146000|7eb0f01c-d4e7-4d17-96dc-0175682e9122|93be56c9-c0ff-459b-9ae6-e00858b01bef",
-          ""
-        ],
-        [
-          "hole_clearance|175369300|113676000|7eb0f01c-d4e7-4d17-96dc-0175682e9122|7393e7f6-f4d7-49b7-a84c-7a6dae8605c1",
-          ""
-        ],
-        [
-          "hole_clearance|175369300|113676000|7eb0f01c-d4e7-4d17-96dc-0175682e9122|962ab9b6-5d7e-413d-aaf6-dbd4430796ec",
-          ""
-        ],
-        [
-          "hole_clearance|175369300|116956000|2992fdd3-23ac-4d69-86cd-11988440a757|52bb277a-28ca-4c13-a310-247637bc772d",
-          ""
-        ],
-        [
-          "hole_clearance|175369300|116956000|2992fdd3-23ac-4d69-86cd-11988440a757|9ee77aa4-d508-41a6-b140-f5c20bf3e2b1",
-          ""
-        ],
-        [
-          "hole_clearance|175369300|117486000|2992fdd3-23ac-4d69-86cd-11988440a757|6cb71e82-08a7-48c9-af0f-a98ede9ac14f",
-          ""
-        ],
-        [
-          "hole_clearance|175369300|117486000|2992fdd3-23ac-4d69-86cd-11988440a757|c727831e-1f12-4a55-a54f-94a37ca1d54a",
-          ""
-        ],
-        [
-          "shorting_items|171309300|114416000|2770a1e0-30fd-4783-a8d9-e5367bfb6aa1|51b645da-7d94-4368-8fe9-6946ef2b8f6f",
-          ""
-        ],
-        [
-          "shorting_items|171309300|115686000|959f7ec3-2968-41e3-843c-940f1977d103|4b6c678e-6f4c-4a09-accd-792095b616fe",
-          ""
-        ],
-        [
-          "shorting_items|175369300|112406000|93be56c9-c0ff-459b-9ae6-e00858b01bef|4656d1f1-f02c-4009-926b-de9a54fab2b6",
-          ""
-        ],
-        [
-          "shorting_items|175369300|113676000|7393e7f6-f4d7-49b7-a84c-7a6dae8605c1|962ab9b6-5d7e-413d-aaf6-dbd4430796ec",
-          ""
-        ],
-        [
-          "solder_mask_bridge|171309300|114416000|2770a1e0-30fd-4783-a8d9-e5367bfb6aa1|51b645da-7d94-4368-8fe9-6946ef2b8f6f",
-          ""
-        ],
-        [
-          "solder_mask_bridge|171309300|115686000|959f7ec3-2968-41e3-843c-940f1977d103|4b6c678e-6f4c-4a09-accd-792095b616fe",
-          ""
-        ],
-        [
-          "solder_mask_bridge|175369300|112406000|93be56c9-c0ff-459b-9ae6-e00858b01bef|4656d1f1-f02c-4009-926b-de9a54fab2b6",
-          ""
-        ],
-        [
-          "solder_mask_bridge|175369300|113676000|7393e7f6-f4d7-49b7-a84c-7a6dae8605c1|962ab9b6-5d7e-413d-aaf6-dbd4430796ec",
+          "extra_footprint|163449000|65024000|c1942779-4a67-47f1-8c39-9815035fded4|00000000-0000-0000-0000-000000000000",
           ""
         ]
       ],
@@ -391,7 +299,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "1.0"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -681,6 +589,25 @@
         "via_diameter": 0.8,
         "via_drill": 0.5,
         "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.127,
+        "diff_pair_gap": 0.127,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.22,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "USB",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.22,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
       }
     ],
     "meta": {
@@ -690,6 +617,24 @@
     "netclass_assignments": {
       "+3V3": [
         "POWER"
+      ],
+      "/USB_CN_D+": [
+        "USB"
+      ],
+      "/USB_CN_D-": [
+        "USB"
+      ],
+      "/USB_D+": [
+        "USB"
+      ],
+      "/USB_D-": [
+        "USB"
+      ],
+      "/passthrough_D+": [
+        "USB"
+      ],
+      "/passthrough_D-": [
+        "USB"
       ],
       "GND_CTRL": [
         "POWER"
@@ -728,6 +673,30 @@
       {
         "netclass": "POWER",
         "pattern": "+*"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/USB_D+"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/USB_D-"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/passthrough_D+"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/passthrough_D-"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/USB_CN_D+"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/USB_CN_D-"
       }
     ]
   },
@@ -910,7 +879,7 @@
       {
         "filename": "FlexiSwitch-USB.kicad_sch",
         "name": "FlexiSwitch-USB",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "uuid": "4ada8c33-f7b7-4ece-83e3-5de4601a45a8"
       }
     ],
     "used_designators": "",
@@ -919,7 +888,7 @@
   "sheets": [
     [
       "4ada8c33-f7b7-4ece-83e3-5de4601a45a8",
-      "Root"
+      "FlexiSwitch-USB"
     ]
   ],
   "text_variables": {},

@@ -1,0 +1,45 @@
+(version 1)
+
+# USB pairs (net class USB): 90 ohm differential, coplanar with ground.
+# JLCPCB 2 layers 1.6 mm (JLC0216A), 1 oz: track 0.22 mm, gap 0.127 mm,
+# ground copper 0.127 mm from the tracks (JLCPCB impedance calculator,
+# "Coplanar Differential Pair", L1 referenced to L2).
+
+(rule "USB differential pair"
+	(condition "A.inDiffPair('*') && A.hasNetclass('USB')")
+	(constraint track_width (min 0.2mm) (opt 0.22mm) (max 0.24mm))
+	(constraint diff_pair_gap (min 0.12mm) (opt 0.127mm) (max 0.14mm)))
+
+# The GND zones have a clearance of 0.127 mm, so that they can run
+# 0.127 mm from the USB tracks. From everything else they keep 0.5 mm,
+# as all the other zones.
+(rule "GND zones 0.5 mm from everything but USB"
+	(condition "A.Type == 'Zone' && (A.NetName == 'GND_PASSTHROUGH' || A.NetName == 'GND_CTRL') && !B.hasNetclass('USB')")
+	(constraint clearance (min 0.5mm)))
+
+(rule "GND zones 0.127 mm from USB"
+	(condition "A.Type == 'Zone' && (A.NetName == 'GND_PASSTHROUGH' || A.NetName == 'GND_CTRL') && B.hasNetclass('USB')")
+	(constraint clearance (min 0.127mm)))
+
+# The pads of J2/J3 (GCT USB4105) and of J4/J6 (SWD, two alternative
+# footprints of which only one is fitted) are 0.18-0.19 mm from the
+# locating holes of the connector: land pattern of the maker, as in
+# revision 1.0. Everything else keeps the 0.25 mm of the board setup.
+(rule "Connector pads to their locating holes"
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && ((A.memberOfFootprint('J2') && B.memberOfFootprint('J2')) || (A.memberOfFootprint('J3') && B.memberOfFootprint('J3')) || ((A.memberOfFootprint('J4') || A.memberOfFootprint('J6')) && (B.memberOfFootprint('J4') || B.memberOfFootprint('J6'))))")
+	(constraint hole_clearance (min 0.17mm)))
+
+# J4 and J6 are two alternative footprints of the same SWD connector, one on
+# top of the other: only one is fitted, so their pads may touch.
+(rule "Alternative SWD footprints: courtyard"
+	(condition "(A.Reference == 'J4' && B.Reference == 'J6') || (A.Reference == 'J6' && B.Reference == 'J4')")
+	(constraint courtyard_clearance)
+	(severity ignore))
+(rule "Alternative SWD footprints: clearance"
+	(condition "(A.memberOfFootprint('J4') && B.memberOfFootprint('J6')) || (A.memberOfFootprint('J6') && B.memberOfFootprint('J4'))")
+	(constraint clearance)
+	(severity ignore))
+(rule "Alternative SWD footprints: solder mask"
+	(condition "A.memberOfFootprint('J4') || A.memberOfFootprint('J6')")
+	(constraint bridged_mask)
+	(severity ignore))
