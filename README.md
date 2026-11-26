@@ -1,17 +1,27 @@
 # FlexiSwitch-USB
 
-[Italiano](README.it.md)
+English | [Italiano](README.it.md)
 
-A remote-controlled switch for the power line of a USB port: a computer can turn a USB device on and off through its own USB connection, read the current that the device takes, and see when the port is in fault. The control side is isolated from the switched line.
+**A remote-controlled switch for the power line of a USB port: a computer can turn a USB device on and off through its own USB connection, read the current that the device takes, and see when the port is in fault. The control side is isolated from the switched line.**
 
 ![FlexiSwitch-USB, 3D view of the board](img/rendering.png)
 
 ## Status
 
-- The first version, without isolation, was manufactured and assembled (July 2025): tag `v0.9`.
-- Revision 1.0 adds the isolation of the control side, the current sensor and the OVERRIDE switch. The schematic, the layout and the production files are in this repository.
+Revision 1.1 is complete: schematic, PCB layout, assembly drawing and JLCPCB production files. **Nobody has built revision 1.1 yet.** Revision 1.0 was built and works. Revision 1.1 has a new layout of the USB data lines (see [Revisions](#revisions)). The circuit did not change: the schematic is still revision 1.0.
 
-The firmware is not in this repository. It is written with Arduino for the STM32 microcontroller.
+The firmware for the STM32 microcontroller is an Arduino sketch: see [Firmware](#firmware).
+
+## Key features
+
+- **Switched VBUS**: the TPS2001E power switch turns the port on and off, with current limit and fault output (2 A maximum).
+- **Current measurement**: the ACS725 Hall-effect sensor (±5 A, 264 mV/A) gives the current of the device to the ADC of the microcontroller.
+- **Isolated control side**: two PC817 optocouplers and the Hall-effect sensor are the only parts across the barrier. The two sides have different grounds.
+- **Data lines not switched**: D+ and D− go directly from the host to the device, as 90 Ω differential pairs.
+- **Without the control cable the board is a plain USB extension**: the port is on.
+- **Manual override**: a three-position switch forces the port on or off.
+- **Control**: STM32F042F6 microcontroller, full-speed USB device without a crystal, USB DFU bootloader selected with a switch.
+- Board: 2 layers, 1.6 mm, 49 × 80 mm, assembled by JLCPCB.
 
 ## How it works
 
@@ -64,33 +74,55 @@ Positions of SW3 (table in the schematic):
 | TP4 | Test point | `USB_PORT_EN` |
 | TP5 / TP6, TP7 | Test points | 3V3 / GND of the control side |
 
+## Firmware
+
+The firmware is the Arduino sketch [`firmware/FlexiSwitch-USB/FlexiSwitch-USB.ino`](firmware/FlexiSwitch-USB/FlexiSwitch-USB.ino), for the [STM32duino](https://github.com/stm32duino/Arduino_Core_STM32) core (version 2.11.0). The computer sees the board as a USB serial port (CDC) on J2.
+
+| Key | Function |
+|---|---|
+| `1` | Port on |
+| `q` | Port off |
+| `e` | Start the current log: one value in mA every 500 ms |
+| `d` | Stop the current log |
+
+- When the serial port is opened, the board prints the list of commands and the state of the port.
+- At start-up the firmware turns the port off and measures the zero of the current sensor.
+- When SW3 is in the `ON` or `OFF` position, it has priority over the commands.
+- The firmware does not read the fault output of U2 (`FAULT`, PA0).
+
+Settings in the Arduino IDE (also in [`sketch.yaml`](firmware/FlexiSwitch-USB/sketch.yaml) for `arduino-cli`): board "Generic STM32F0 series", Board part number "Generic F042F6Px", U(S)ART support "Enabled (no generic 'Serial')", USB support "CDC (generic 'Serial' supersede U(S)ART)", Optimize "Smallest (-Os) with LTO", Upload method "STM32CubeProgrammer (DFU)". With the generic U(S)ART 'Serial', the sketch does not fit in the 6 KB of RAM.
+
+To upload: set SW2 to `DFU`, connect J2, press SW1 `RESET` and upload. Then set SW2 to `NORMAL` and press SW1 again.
+
 ## Production
 
-The board is made for JLCPCB with SMT assembly. The files are in `FlexiSwitch-USB/production/`. They are generated with the KiCad plugin [Fabrication Toolkit](https://github.com/bennymeg/JLC-Plugin-for-KiCad), with the options in `FlexiSwitch-USB/fabrication-toolkit-options.json`:
+The files for JLCPCB are in [`FlexiSwitch-USB/production/`](FlexiSwitch-USB/production/). The KiCad plugin [Fabrication Toolkit](https://github.com/bennymeg/Fabrication-Toolkit) makes them (settings in `FlexiSwitch-USB/fabrication-toolkit-options.json`):
 
-- `FlexiSwitch-USB_1.0.zip`: Gerber and drill files;
-- `bom.csv`: BOM with the LCSC codes;
-- `positions.csv`: component positions;
-- `designators.csv`: list of the designators;
-- `netlist.ipc`: IPC-D-356 netlist for the electrical test.
+- `FlexiSwitch-USB_1.1.zip`: Gerber and drill files;
+- `bom.csv` and `positions.csv`: BOM with the LCSC codes and placement for the JLCPCB assembly. `positions.csv` also has the parts that are not in the BOM: JLCPCB does not assemble them;
+- `designators.csv` and `netlist.ipc`: list of the designators and IPC-D-356 netlist for the electrical test of the bare board.
+
+The assembly drawing [`FlexiSwitch-USB-assembly.pdf`](FlexiSwitch-USB/FlexiSwitch-USB-assembly.pdf) shows the parts on the top side, the parts to solder by hand and the parts that are not fitted.
 
 Components that are not in the JLCPCB BOM and are soldered by hand: SW1, SW2, SW3 (through-hole), U7 (ACS725), C3 (150 µF tantalum, KEMET T490A157M004ATE800).
 
 Not fitted: Y1, C10, C11 (8 MHz crystal and its capacitors: USB works without a crystal), J4, J5, J6.
 
-## Repository content
+## Revisions
 
-| Path | Content |
+| Revision | Changes |
 |---|---|
-| `FlexiSwitch-USB/` | KiCad project: schematic, PCB, project symbol library |
-| `FlexiSwitch-USB/FlexiSwitch-USB.pdf` | Schematic in PDF |
-| `FlexiSwitch-USB/FlexiSwitch-USB.pretty/` | Project footprints |
-| `FlexiSwitch-USB/3d_models/` | Third-party 3D models, with their source and license |
-| `FlexiSwitch-USB/production/` | Production files |
-| `doc/` | Block diagram |
+| 0.9 | First version, without isolation. Built and assembled in July 2025 (tag `v0.9`). |
+| 1.0 | Isolated control side, Hall-effect current sensor, OVERRIDE switch. Built, it works (tag `v1.0`). |
+| 1.1 | New layout of the USB data lines: 90 Ω differential pairs with ground on both sides. Footprints and symbols from the KiCad 10 libraries. Same circuit as 1.0. |
 
-The project needs KiCad 10: the PCB is saved in the KiCad 10 format. The schematic was made with KiCad 9. The KiCad standard 3D models are referenced with `${KICAD9_3DMODEL_DIR}`: with KiCad 10, define this path in *Preferences → Configure Paths* to see them in the 3D viewer.
+## Files
+
+- [`FlexiSwitch-USB/`](FlexiSwitch-USB/): KiCad 10 project, project symbol and footprint libraries, 3D models ([sources and licenses](FlexiSwitch-USB/3d_models/README.md)), schematic PDF [`FlexiSwitch-USB.pdf`](FlexiSwitch-USB/FlexiSwitch-USB.pdf), assembly drawing [`FlexiSwitch-USB-assembly.pdf`](FlexiSwitch-USB/FlexiSwitch-USB-assembly.pdf) and production files.
+- [`firmware/FlexiSwitch-USB/`](firmware/FlexiSwitch-USB/): Arduino sketch of the microcontroller.
+- [`doc/`](doc/): block diagram.
+- [`tools/pcb/assembly_pdf.py`](tools/pcb/assembly_pdf.py): makes the assembly drawing from the F.Fab layer (`python3 tools/pcb/assembly_pdf.py FlexiSwitch-USB/FlexiSwitch-USB.kicad_pcb FlexiSwitch-USB/FlexiSwitch-USB-assembly.pdf`). It needs KiCad 10 (Python module `pcbnew` and `kicad-cli`) and `rsvg-convert`.
 
 ## License
 
-The hardware is released under the [CERN-OHL-S v2](LICENSE) license. The third-party 3D models are not under this license: see [`FlexiSwitch-USB/3d_models/README.md`](FlexiSwitch-USB/3d_models/README.md).
+The hardware is under the [CERN-OHL-S v2](LICENSE). The firmware in `firmware/` is under the [MIT license](firmware/LICENSE). The third-party 3D models are not covered by this license: see [`FlexiSwitch-USB/3d_models/README.md`](FlexiSwitch-USB/3d_models/README.md).

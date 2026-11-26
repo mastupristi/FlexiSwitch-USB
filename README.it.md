@@ -1,17 +1,27 @@
 # FlexiSwitch-USB
 
-[English](README.md)
+[English](README.md) | Italiano
 
-Un interruttore comandato a distanza sulla linea di alimentazione di una porta USB: un computer, attraverso una sua connessione USB, può accendere e spegnere un dispositivo USB, leggere la corrente che il dispositivo assorbe e vedere quando la porta è in guasto. Il lato di controllo è isolato dalla linea commutata.
+**Un interruttore comandato a distanza sulla linea di alimentazione di una porta USB: un computer, attraverso una sua connessione USB, può accendere e spegnere un dispositivo USB, leggere la corrente che il dispositivo assorbe e vedere quando la porta è in guasto. Il lato di controllo è isolato dalla linea commutata.**
 
 ![FlexiSwitch-USB, vista 3D della scheda](img/rendering.png)
 
 ## Stato
 
-- La prima versione, senza isolamento, è stata prodotta e montata (luglio 2025): tag `v0.9`.
-- La revisione 1.0 aggiunge l'isolamento del lato di controllo, il sensore di corrente e il commutatore OVERRIDE. Schema, layout e file di produzione sono in questo repository.
+La revisione 1.1 è completa: schema, PCB, disegno di montaggio e file di produzione per JLCPCB. **Nessuno ha ancora costruito la revisione 1.1.** La revisione 1.0 è stata costruita e funziona. La revisione 1.1 ha un layout nuovo delle linee dati USB (vedi [Revisioni](#revisioni)). Il circuito non è cambiato: lo schema è ancora alla revisione 1.0.
 
-Il firmware non è in questo repository. È scritto con Arduino per il microcontrollore STM32.
+Il firmware del microcontrollore STM32 è uno sketch Arduino: vedi [Firmware](#firmware).
+
+## Caratteristiche
+
+- **VBUS commutato**: l'interruttore di potenza TPS2001E accende e spegne la porta, con limitazione di corrente e uscita di guasto (2 A massimo).
+- **Misura della corrente**: il sensore a effetto Hall ACS725 (±5 A, 264 mV/A) porta la corrente del dispositivo all'ADC del microcontrollore.
+- **Lato di controllo isolato**: due fotoaccoppiatori PC817 e il sensore a effetto Hall sono le sole parti che attraversano la barriera. I due lati hanno masse diverse.
+- **Linee dati non commutate**: D+ e D− vanno direttamente dall'host al dispositivo, come coppie differenziali da 90 Ω.
+- **Senza il cavo di controllo la scheda è una semplice prolunga USB**: la porta è accesa.
+- **Override manuale**: un commutatore a tre posizioni forza la porta accesa o spenta.
+- **Controllo**: microcontrollore STM32F042F6, dispositivo USB full-speed senza quarzo, bootloader USB DFU scelto con un deviatore.
+- Scheda: 2 layer, 1,6 mm, 49 × 80 mm, montata da JLCPCB.
 
 ## Come funziona
 
@@ -64,33 +74,55 @@ Posizioni di SW3 (tabella nello schema):
 | TP4 | Test point | `USB_PORT_EN` |
 | TP5 / TP6, TP7 | Test point | 3V3 / GND del lato di controllo |
 
+## Firmware
+
+Il firmware è lo sketch Arduino [`firmware/FlexiSwitch-USB/FlexiSwitch-USB.ino`](firmware/FlexiSwitch-USB/FlexiSwitch-USB.ino), per il core [STM32duino](https://github.com/stm32duino/Arduino_Core_STM32) (versione 2.11.0). Il computer vede la scheda come porta seriale USB (CDC) su J2.
+
+| Tasto | Funzione |
+|---|---|
+| `1` | Porta accesa |
+| `q` | Porta spenta |
+| `e` | Avvia il log della corrente: un valore in mA ogni 500 ms |
+| `d` | Ferma il log della corrente |
+
+- Quando si apre la porta seriale, la scheda scrive l'elenco dei comandi e lo stato della porta.
+- All'avvio il firmware spegne la porta e misura lo zero del sensore di corrente.
+- Quando SW3 è in posizione `ON` o `OFF`, ha la precedenza sui comandi.
+- Il firmware non legge l'uscita di guasto di U2 (`FAULT`, PA0).
+
+Impostazioni nell'IDE Arduino (anche in [`sketch.yaml`](firmware/FlexiSwitch-USB/sketch.yaml) per `arduino-cli`): scheda "Generic STM32F0 series", Board part number "Generic F042F6Px", U(S)ART support "Enabled (no generic 'Serial')", USB support "CDC (generic 'Serial' supersede U(S)ART)", Optimize "Smallest (-Os) with LTO", Upload method "STM32CubeProgrammer (DFU)". Con la 'Serial' generica sulla U(S)ART lo sketch non sta nei 6 KB di RAM.
+
+Per caricarlo: SW2 su `DFU`, collegare J2, premere SW1 `RESET` e caricare. Poi SW2 su `NORMAL` e premere di nuovo SW1.
+
 ## Produzione
 
-La scheda è pensata per JLCPCB con montaggio SMT. I file sono in `FlexiSwitch-USB/production/`. Sono generati con il plugin di KiCad [Fabrication Toolkit](https://github.com/bennymeg/JLC-Plugin-for-KiCad), con le opzioni in `FlexiSwitch-USB/fabrication-toolkit-options.json`:
+I file per JLCPCB sono in [`FlexiSwitch-USB/production/`](FlexiSwitch-USB/production/). Li genera il plugin KiCad [Fabrication Toolkit](https://github.com/bennymeg/Fabrication-Toolkit) (impostazioni in `FlexiSwitch-USB/fabrication-toolkit-options.json`):
 
-- `FlexiSwitch-USB_1.0.zip`: Gerber e file di foratura;
-- `bom.csv`: BOM con i codici LCSC;
-- `positions.csv`: posizioni dei componenti;
-- `designators.csv`: elenco dei riferimenti;
-- `netlist.ipc`: netlist IPC-D-356 per il collaudo elettrico.
+- `FlexiSwitch-USB_1.1.zip`: Gerber e forature;
+- `bom.csv` e `positions.csv`: BOM con i codici LCSC e piazzamento per il montaggio da JLCPCB. `positions.csv` ha anche le parti che non sono nella BOM: JLCPCB non le monta;
+- `designators.csv` e `netlist.ipc`: elenco dei riferimenti e netlist IPC-D-356 per il collaudo elettrico della scheda nuda.
+
+Il disegno di montaggio [`FlexiSwitch-USB-assembly.pdf`](FlexiSwitch-USB/FlexiSwitch-USB-assembly.pdf) mostra le parti sul lato superiore, quelle da saldare a mano e quelle non montate.
 
 Componenti fuori dalla BOM JLCPCB, da saldare a mano: SW1, SW2, SW3 (a foro passante), U7 (ACS725), C3 (150 µF al tantalio, KEMET T490A157M004ATE800).
 
 Non montati: Y1, C10, C11 (quarzo da 8 MHz e i suoi condensatori: l'USB funziona senza quarzo), J4, J5, J6.
 
-## Contenuto del repository
+## Revisioni
 
-| Percorso | Contenuto |
+| Revisione | Modifiche |
 |---|---|
-| `FlexiSwitch-USB/` | Progetto KiCad: schema, PCB, libreria dei simboli del progetto |
-| `FlexiSwitch-USB/FlexiSwitch-USB.pdf` | Schema in PDF |
-| `FlexiSwitch-USB/FlexiSwitch-USB.pretty/` | Footprint del progetto |
-| `FlexiSwitch-USB/3d_models/` | Modelli 3D di terzi, con fonte e licenza |
-| `FlexiSwitch-USB/production/` | File di produzione |
-| `doc/` | Schema a blocchi |
+| 0.9 | Prima versione, senza isolamento. Prodotta e montata a luglio 2025 (tag `v0.9`). |
+| 1.0 | Lato di controllo isolato, sensore di corrente a effetto Hall, commutatore OVERRIDE. Costruita, funziona (tag `v1.0`). |
+| 1.1 | Layout nuovo delle linee dati USB: coppie differenziali da 90 Ω con la massa ai due lati. Footprint e simboli dalle librerie di KiCad 10. Stesso circuito della 1.0. |
 
-Il progetto richiede KiCad 10: il PCB è salvato nel formato di KiCad 10. Lo schema è stato fatto con KiCad 9. I modelli 3D standard di KiCad sono indicati con `${KICAD9_3DMODEL_DIR}`: con KiCad 10, definire questo percorso in *Preferenze → Configura percorsi* per vederli nel visualizzatore 3D.
+## File
+
+- [`FlexiSwitch-USB/`](FlexiSwitch-USB/): progetto KiCad 10, librerie di simboli e footprint del progetto, modelli 3D ([fonti e licenze](FlexiSwitch-USB/3d_models/README.md)), PDF dello schema [`FlexiSwitch-USB.pdf`](FlexiSwitch-USB/FlexiSwitch-USB.pdf), disegno di montaggio [`FlexiSwitch-USB-assembly.pdf`](FlexiSwitch-USB/FlexiSwitch-USB-assembly.pdf) e file di produzione.
+- [`firmware/FlexiSwitch-USB/`](firmware/FlexiSwitch-USB/): sketch Arduino del microcontrollore.
+- [`doc/`](doc/): schema a blocchi.
+- [`tools/pcb/assembly_pdf.py`](tools/pcb/assembly_pdf.py): genera il disegno di montaggio dallo strato F.Fab (`python3 tools/pcb/assembly_pdf.py FlexiSwitch-USB/FlexiSwitch-USB.kicad_pcb FlexiSwitch-USB/FlexiSwitch-USB-assembly.pdf`). Richiede KiCad 10 (modulo Python `pcbnew` e `kicad-cli`) e `rsvg-convert`.
 
 ## Licenza
 
-L'hardware è rilasciato con licenza [CERN-OHL-S v2](LICENSE). I modelli 3D di terzi non sono sotto questa licenza: vedere [`FlexiSwitch-USB/3d_models/README.md`](FlexiSwitch-USB/3d_models/README.md).
+L'hardware è sotto licenza [CERN-OHL-S v2](LICENSE). Il firmware in `firmware/` è sotto licenza [MIT](firmware/LICENSE). I modelli 3D di terzi non sono coperti da questa licenza: vedi [`FlexiSwitch-USB/3d_models/README.md`](FlexiSwitch-USB/3d_models/README.md).
